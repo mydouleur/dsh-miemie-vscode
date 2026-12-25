@@ -551,10 +551,10 @@ window.__ModuleLoader__.load({
       }, 'dsh-miemie-vscode-theme: overrideTokens');
 
       ctx.slots.inject('sidebar.brand.mark', function () {
-        return ctx.slots.register({ name: 'sidebar.brand.mark', priority: 10 }, BlueBrandMark);
+        return ctx.slots.register({ name: 'sidebar.brand.mark', priority: -10 }, BlueBrandMark);
       });
       ctx.slots.inject('sidebar.brand.name', function () {
-        return ctx.slots.register({ name: 'sidebar.brand.name', priority: 10 }, BlueBrandName);
+        return ctx.slots.register({ name: 'sidebar.brand.name', priority: -10 }, BlueBrandName);
       });
       ctx.slots.inject('settings.general.item', function () {
         var isZhFn = function () {

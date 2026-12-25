@@ -7,7 +7,7 @@
 1. **默认现代配色**（随官方深/浅外观自动切换）：
    - **Dark Modern**：`#1F1F1F` 编辑器底、`#181818` 侧栏/面板、`#0078D4` 蓝、按钮 `#0078D4` → `#026EC1`、`#313131` 输入框、代码块 `#2B2B2B`。
    - **Light Modern**：`#FFFFFF` 底、`#F8F8F8` 侧栏、`#005FB8` 蓝、文字 `#3B3B3B`。
-2. **左上角品牌 VS Code 蓝**：通过官方槽位 `sidebar.brand.mark` / `sidebar.brand.name`（`priority: 10`）复用官方 `FishLogo` 与 `BrandWordmark` 形状，固定颜色 `#007ACC`（四个模式一致，含所有高对比模式）。禁用或卸载插件自动恢复官方品牌。
+2. **左上角品牌 VS Code 蓝**：通过官方槽位 `sidebar.brand.mark` / `sidebar.brand.name`（`priority: -10`，官方单席位槽位按 priority 升序选中，默认 `0`）复用官方 `FishLogo` 与 `BrandWordmark` 形状，固定颜色 `#007ACC`（四个模式一致，含所有高对比模式）。禁用或卸载插件自动恢复官方品牌。
 3. **高对比度开关**：在官方 **「设置 → 通用」→「外观」正下方一行**（`settings.general.item`，`order: 10.5`）有「高对比度外观（VS Code High Contrast）」开关：
    - **关闭（默认）**：Dark Modern / Light Modern。
    - **开启**：切换为官方 **Dark High Contrast**（纯黑 `#000000`、青框 `#6FC3DF`、橙焦点 `#F38518`）或 **Light High Contrast**（白底、深蓝框 `#0F4A85`、蓝焦点 `#006BBD`）。
