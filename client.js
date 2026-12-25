@@ -1,5 +1,5 @@
 /**
- * dsh-miemie-vscode-theme v0.3.0 — VS Code Dark Modern / Light Modern and official High Contrast palettes.
+ * dsh-miemie-vscode-theme v0.3.2 — VS Code Dark Modern / Light Modern + High Contrast palettes, blue brand, and HC readable selection.
  *
  * Invasiveness surface:
  * - ONE official ctx.theme.overrideTokens layer (re-called with the same source to swap palette atomically).
@@ -13,6 +13,7 @@ window.__ModuleLoader__.load({
     var module = { exports: {} };
     var exports = module.exports;
     var React = require('react');
+    var primitives = require('@deepseek-ai/dsh-client-ui-primitives/client');
 
     function p(light, dark) {
       return { light: light, dark: dark };
@@ -243,8 +244,8 @@ window.__ModuleLoader__.load({
       '--dsw-alias-bg-mask-3': p('rgba(0, 0, 0, 0.55)', 'rgba(0, 0, 0, 0.7)'),
       '--dsw-alias-bg-mask-photo': p('rgba(0, 0, 0, 0.88)', 'rgba(0, 0, 0, 0.88)'),
       '--dsw-alias-bg-mask-drop': p('rgba(255, 255, 255, 0.85)', 'rgba(0, 0, 0, 0.85)'),
-      '--dsw-alias-appearance-selected-fill': p('#0f4a85', '#008000'),
-      '--dsw-alias-appearance-selected-border': p('#ffffff', '#ffffff'),
+      '--dsw-alias-appearance-selected-fill': p('#d6e8f7', '#0c141f'),
+      '--dsw-alias-appearance-selected-border': p('#006bbd', '#f38518'),
 
       // HC contrast borders (#0F4A85 light / #6FC3DF dark) frame panels, cards and inputs
       '--dsw-alias-border-l1': p('#0f4a85', '#6fc3df'),
@@ -270,9 +271,9 @@ window.__ModuleLoader__.load({
       '--dsw-alias-button-elevated-fill': p('#ffffff', '#000000'),
       '--dsw-alias-button-floating-fill': p('#ffffff', '#0c141f'),
       '--dsw-alias-button-floating-hover': p('#dddddd', '#0c141f'),
-      '--dsw-alias-button-ghost-active-fill': p('#0f4a85', '#008000'),
-      '--dsw-alias-button-ghost-active-hover': p('#0b3968', '#006400'),
-      '--dsw-alias-button-ghost-active-border': p('#ffffff', '#ffffff'),
+      '--dsw-alias-button-ghost-active-fill': p('#d6e8f7', '#0c141f'),
+      '--dsw-alias-button-ghost-active-hover': p('#c4ddf5', '#16324a'),
+      '--dsw-alias-button-ghost-active-border': p('#006bbd', '#6fc3df'),
       '--dsw-alias-button-tool-bar-fill-invisible': p('rgba(255, 255, 255, 0.8)', 'rgba(0, 0, 0, 0.85)'),
       '--dsw-alias-button-tool-bar-fill': p('#0f4a85', '#0c141f'),
       '--dsw-alias-button-tool-bar-hover': p('#0b3968', '#008000'),
@@ -280,11 +281,11 @@ window.__ModuleLoader__.load({
       '--dsw-alias-card-fill': p('#ffffff', '#000000'),
       '--dsw-alias-card-fill-hover': p('#f2f2f2', '#0c141f'),
       '--dsw-alias-card-tile-fill': p('#ffffff', '#000000'),
-      '--dsw-alias-interactive-bg-hover': p('#0f4a85', 'rgba(255, 255, 255, 0.1)'),
+      '--dsw-alias-interactive-bg-hover': p('#e8f1fa', 'rgba(255, 255, 255, 0.12)'),
       '--dsw-alias-interactive-bg-hover-solid': p('#dddddd', '#0c141f'),
-      '--dsw-alias-interactive-bg-hover-accent': p('#0f4a85', '#008000'),
+      '--dsw-alias-interactive-bg-hover-accent': p('#d6e8f7', '#16324a'),
       '--dsw-alias-interactive-bg-hover-danger': p('rgba(181, 32, 13, 0.14)', 'rgba(244, 135, 113, 0.2)'),
-      '--dsw-alias-interactive-bg-active': p('#0f4a85', '#008000'),
+      '--dsw-alias-interactive-bg-active': p('#c4ddf5', 'rgba(255, 255, 255, 0.18)'),
 
       '--dsw-alias-label-primary': p('#292929', '#ffffff'),
       '--dsw-alias-label-primary-dimmed': p('#000000', '#ffffff'),
@@ -314,7 +315,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-turn-trigger-bg-hover': p('#dddddd', 'rgba(255, 255, 255, 0.1)'),
 
       '--dsw-specific-sidebar-fill': p('#ffffff', '#000000'),
-      '--dsw-specific-sidebar-nav-item-active': p('#0f4a85', '#0c141f'),
+      '--dsw-specific-sidebar-nav-item-active': p('#d6e8f7', '#0c141f'),
       '--dsw-specific-sidebar-nav-item-active-accent': p('#0f4a85', '#6fc3df'),
       '--dsw-specific-selector': p('#ffffff', '#000000'),
       '--dsw-specific-input-major': p('#ffffff', '#000000'),
@@ -498,6 +499,22 @@ window.__ModuleLoader__.load({
       return HcSwitchRow;
     }
 
+
+    // VS Code blue (#007ACC) brand in every mode, reusing official FishLogo and BrandWordmark geometry.
+    var VS_CODE_BRAND_BLUE = '#007ACC';
+    function BlueBrandMark(props) {
+      var size = props && typeof props.size === 'number' ? props.size : 24;
+      return React.createElement('span', {
+        style: { color: VS_CODE_BRAND_BLUE, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', lineHeight: 0 },
+      }, React.createElement(primitives.FishLogo, { size: size }));
+    }
+
+    function BlueBrandName() {
+      return React.createElement('span', {
+        style: { color: VS_CODE_BRAND_BLUE, display: 'inline-flex', alignItems: 'center', lineHeight: 0 },
+      }, React.createElement(primitives.BrandWordmark, { includeMark: false, size: 24 }));
+    }
+
     function apply(ctx) {
       var overrideFn = function (source, tokens) {
         return ctx.theme.overrideTokens(source, tokens);
@@ -533,6 +550,12 @@ window.__ModuleLoader__.load({
         };
       }, 'dsh-miemie-vscode-theme: overrideTokens');
 
+      ctx.slots.inject('sidebar.brand.mark', function () {
+        return ctx.slots.register({ name: 'sidebar.brand.mark', priority: 10 }, BlueBrandMark);
+      });
+      ctx.slots.inject('sidebar.brand.name', function () {
+        return ctx.slots.register({ name: 'sidebar.brand.name', priority: 10 }, BlueBrandName);
+      });
       ctx.slots.inject('settings.general.item', function () {
         var isZhFn = function () {
           try {
