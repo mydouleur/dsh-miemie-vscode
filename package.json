@@ -1,6 +1,6 @@
 {
   "name": "dsh-miemie-vscode-theme",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Pure VS Code Dark Modern, Light Modern, and official High Contrast (Dark HC / Light HC) palettes via official ctx.theme.overrideTokens, plus a native settings.general.item switch for High Contrast mode. Zero CSS/DOM injection.",
   "license": "MIT",
   "type": "module",

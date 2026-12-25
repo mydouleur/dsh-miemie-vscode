@@ -97,6 +97,7 @@ assert.equal(dmDark['--shiki-token-keyword'], '#569cd6')
 assert.equal(dmDark['--shiki-background'], '#2b2b2b')
 assert.equal(slotRegistrations.length, 1)
 assert.equal(slotRegistrations[0].options.id, 'miemie-vscode-hc')
+assert.equal(slotRegistrations[0].options.order, 10.5, 'HC switch row must sit directly between Appearance (10) and Font size (11)')
 
 // Render switch row with fake hooks
 activeSubscribers = []

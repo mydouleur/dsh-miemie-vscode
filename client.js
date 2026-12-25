@@ -544,7 +544,7 @@ window.__ModuleLoader__.load({
           return typeof navigator !== 'undefined' && String(navigator.language || '').toLowerCase().indexOf('zh') === 0;
         };
         return ctx.slots.register(
-          { name: 'settings.general.item', id: 'miemie-vscode-hc', order: 12, label: function () { return isZhFn() ? '高对比度模式' : 'High Contrast' } },
+          { name: 'settings.general.item', id: 'miemie-vscode-hc', order: 10.5, label: function () { return isZhFn() ? '高对比度外观' : 'High Contrast' } },
           makeSwitchRow(ctx, {
             getSnapshot: function () { return storeRef.current ? storeRef.current.getSnapshot() : false; },
             subscribe: function (fn) { return storeRef.current ? storeRef.current.subscribe(fn) : function () {}; },
