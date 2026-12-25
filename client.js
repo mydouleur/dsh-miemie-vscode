@@ -1,5 +1,5 @@
 /**
- * dsh-miemie-vscode-theme v0.3.4 — VS Code Dark Modern / Light Modern + High Contrast palettes, blue brand, and HC readable selection.
+ * dsh-miemie-vscode-theme v0.3.5 — VS Code Dark Modern / Light Modern + High Contrast palettes, blue brand, and HC readable selection.
  *
  * Invasiveness surface:
  * - ONE official ctx.theme.overrideTokens layer (re-called with the same source to swap palette atomically).
@@ -516,18 +516,6 @@ window.__ModuleLoader__.load({
       }, React.createElement(primitives.FishLogo, { size: size }));
     }
 
-    function BlueBrandName() {
-      return React.createElement('span', {
-        style: {
-          color: VS_CODE_BRAND_BLUE,
-          display: 'inline-flex',
-          alignItems: 'center',
-          flex: 'none',
-          minWidth: 'max-content',
-        },
-      }, React.createElement(primitives.BrandWordmark, { includeMark: false, size: 24 }));
-    }
-
     function apply(ctx) {
       var overrideFn = function (source, tokens) {
         return ctx.theme.overrideTokens(source, tokens);
@@ -565,9 +553,6 @@ window.__ModuleLoader__.load({
 
       ctx.slots.inject('sidebar.brand.mark', function () {
         return ctx.slots.register({ name: 'sidebar.brand.mark', priority: -10 }, BlueBrandMark);
-      });
-      ctx.slots.inject('sidebar.brand.name', function () {
-        return ctx.slots.register({ name: 'sidebar.brand.name', priority: -10 }, BlueBrandName);
       });
       ctx.slots.inject('settings.general.item', function () {
         var isZhFn = function () {
