@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Miemie VS Code Theme",
+    "description": "Pure VS Code palettes — modern Dark Modern / Light Modern plus official High Contrast (Dark HC / Light HC), applied solely via official ctx.theme.overrideTokens with one native High Contrast switch row in Settings > General. Off (default) gives Dark Modern (#1F1F1F editor, #181818 sidebar, #0078D4 accent, #313131 inputs) and Light Modern (#FFFFFF editor, #F8F8F8 sidebar, #005FB8 accent, #3B3B3B text) following native appearance; on switches to official Dark High Contrast (#000000 + #6FC3DF cyan borders + #F38518 orange focus) and Light High Contrast (#FFFFFF + #0F4A85 navy borders + #006BBD focus). Zero CSS injection, zero DOM selectors, zero layout/font overrides, zero Host writes; disabling or uninstalling restores the native theme immediately."
+  }
+}

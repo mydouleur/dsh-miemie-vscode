@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Miemie VS Code 主题",
+    "description": "纯正 VS Code 现代配色（Dark Modern、Light Modern）与官方 High Contrast（高对比度）：只通过官方 ctx.theme.overrideTokens 覆盖令牌，并在官方「设置 → 通用」里挂一个原生「高对比度模式」开关。默认（关闭开关）随深/浅外观切换为官方 Dark Modern（#1F1F1F 底、#181818 侧栏、#0078D4 蓝、#313131 输入框）和 Light Modern（#FFFFFF 底、#F8F8F8 侧栏、#005FB8 蓝、#3B3B3B 文字）；打开开关切换为官方 Dark High Contrast（纯黑 #000000 + 青框 #6FC3DF + 橙焦点 #F38518）与 Light High Contrast（白底 + 深蓝框 #0F4A85 + 蓝焦点 #006BBD）。不注入 CSS、不改 DOM 选择器、不改字体或布局、不写 Host 设置；禁用或卸载立即完整还原。"
+  }
+}
