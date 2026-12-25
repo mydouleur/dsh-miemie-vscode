@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Miemie VS Code 主题",
-    "description": "纯正 VS Code 现代配色（Dark Modern、Light Modern）与官方 High Contrast，并将左上角品牌图标与文字统一为 VS Code 蓝（#007ACC）。通过官方 ctx.theme.overrideTokens 覆盖令牌、官方 sidebar.brand.mark/name 槽位提供蓝色品牌组件（禁用插件自动恢复原品牌），并在官方「设置 → 通用」的外观正下方挂一个原生「高对比度外观」开关。高对比浅色使用浅蓝选中底（#D6E8F7）配深蓝焦点框（#006BBD），高对比深色使用深底配橙色焦点框（#F38518），选中文字对比度均 ≥ 4.5:1。不注入 CSS、不改 DOM 选择器、不改字体或布局、不写 Host 设置；禁用或卸载立即完整还原。"
+    "description": "纯正 VS Code 现代配色（Dark Modern、Light Modern）与官方 High Contrast，并将左上角品牌图标与文字统一为 VS Code 蓝（#23A8F2）。通过官方 ctx.theme.overrideTokens 覆盖令牌、官方 sidebar.brand.mark/name 槽位提供蓝色品牌组件（禁用插件自动恢复原品牌），并在官方「设置 → 通用」的外观正下方挂一个原生「高对比度外观」开关。高对比浅色使用浅蓝选中底（#D6E8F7）配深蓝焦点框（#006BBD），高对比深色使用深底配橙色焦点框（#F38518），选中文字对比度均 ≥ 4.5:1。不注入 CSS、不改 DOM 选择器、不改字体或布局、不写 Host 设置；禁用或卸载立即完整还原。"
   }
 }

@@ -1,5 +1,5 @@
 /**
- * dsh-miemie-vscode-theme v0.3.2 — VS Code Dark Modern / Light Modern + High Contrast palettes, blue brand, and HC readable selection.
+ * dsh-miemie-vscode-theme v0.3.4 — VS Code Dark Modern / Light Modern + High Contrast palettes, blue brand, and HC readable selection.
  *
  * Invasiveness surface:
  * - ONE official ctx.theme.overrideTokens layer (re-called with the same source to swap palette atomically).
@@ -500,18 +500,31 @@ window.__ModuleLoader__.load({
     }
 
 
-    // VS Code blue (#007ACC) brand in every mode, reusing official FishLogo and BrandWordmark geometry.
-    var VS_CODE_BRAND_BLUE = '#007ACC';
+    // VS Code icon main face blue (#23A8F2) with VS Code fold shade (#0065A9) depth.
+    var VS_CODE_BRAND_BLUE = '#23A8F2';
     function BlueBrandMark(props) {
       var size = props && typeof props.size === 'number' ? props.size : 24;
       return React.createElement('span', {
-        style: { color: VS_CODE_BRAND_BLUE, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', lineHeight: 0 },
+        style: {
+          color: VS_CODE_BRAND_BLUE,
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flex: 'none',
+          filter: 'drop-shadow(1px 1px 0 rgba(0, 101, 169, 0.85)) drop-shadow(0 2px 5px rgba(35, 168, 242, 0.2))',
+        },
       }, React.createElement(primitives.FishLogo, { size: size }));
     }
 
     function BlueBrandName() {
       return React.createElement('span', {
-        style: { color: VS_CODE_BRAND_BLUE, display: 'inline-flex', alignItems: 'center', lineHeight: 0 },
+        style: {
+          color: VS_CODE_BRAND_BLUE,
+          display: 'inline-flex',
+          alignItems: 'center',
+          flex: 'none',
+          minWidth: 'max-content',
+        },
       }, React.createElement(primitives.BrandWordmark, { includeMark: false, size: 24 }));
     }
 

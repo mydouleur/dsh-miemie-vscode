@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Miemie VS Code Theme",
-    "description": "Pure VS Code Dark Modern / Light Modern and official High Contrast palettes, with the top-left brand mark and wordmark in VS Code blue (#007ACC) across all modes. Uses official ctx.theme.overrideTokens and official sidebar.brand.mark/name slots (restored automatically on disable) plus a native High Contrast switch right below Appearance in Settings > General. High Contrast selection uses light blue fill (#D6E8F7) with navy focus border (#006BBD) in Light HC and dark fill with orange focus border (#F38518) in Dark HC, keeping text contrast >= 4.5:1. Zero CSS injection, zero DOM selectors, zero layout/font overrides; disabling restores the native look immediately."
+    "description": "Pure VS Code Dark Modern / Light Modern and official High Contrast palettes, with the top-left brand mark and wordmark in VS Code blue (#23A8F2) across all modes. Uses official ctx.theme.overrideTokens and official sidebar.brand.mark/name slots (restored automatically on disable) plus a native High Contrast switch right below Appearance in Settings > General. High Contrast selection uses light blue fill (#D6E8F7) with navy focus border (#006BBD) in Light HC and dark fill with orange focus border (#F38518) in Dark HC, keeping text contrast >= 4.5:1. Zero CSS injection, zero DOM selectors, zero layout/font overrides; disabling restores the native look immediately."
   }
 }
